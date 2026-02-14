@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>स्विस काउंटी सीनियर सिटीजन - विस्तृत रिपोर्ट २०२५</title>
+    
+    <!-- Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Mukta', sans-serif;
+            background-color: #fcfaf7;
+            scroll-behavior: smooth;
+        }
+        .accessible-text { font-size: 1.2rem; }
+        .section-card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #edf2f7;
+            margin-bottom: 3rem;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            max-height: 350px;
+        }
+        .image-placeholder {
+            background-color: #f8fafc;
+            border: 2px dashed #cbd5e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1rem;
+            min-height: 220px;
+            color: #94a3b8;
+        }
+        /* Loading Screen for Safari PDF */
+        #loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.95);
+            z-index: 9999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        @media print {
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="accessible-text text-gray-800">
+
+    <!-- Loading Indicator -->
+    <div id="loading-overlay">
+        <div class="animate-spin rounded-full h-20 w-20 border-b-4 border-blue-800 mb-6"></div>
+        <h2 class="text-2xl font-bold text-blue-900">आपकी विस्तृत बुकलेट तैयार हो रही है...</h2>
+        <p class="text-gray-500 mt-2">सफ़ारी के लिए अनुकूलित PDF जेनरेट की जा रही है।</p>
+    </div>
+
+    <!-- Navigation (Hidden in PDF) -->
+    <nav class="no-print sticky top-0 bg-white/90 backdrop-blur-md border-b z-40 px-6 py-4 flex justify-between items-center shadow-sm">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl">🏔️</span>
+            <span class="font-bold text-blue-900">स्विस काउंटी</span>
+        </div>
+        <div class="hidden md:flex gap-6 text-sm font-bold text-gray-600">
+            <a href="#abstract" class="hover:text-blue-700">सारांश</a>
+            <a href="#sports" class="hover:text-blue-700">खेल</a>
+            <a href="#growth" class="hover:text-blue-700">विकास</a>
+            <a href="#finance" class="hover:text-blue-700">वित्त</a>
+        </div>
+        <button onclick="downloadDetailedPDF()" class="bg-blue-700 text-white px-5 py-2 rounded-full font-bold shadow-lg hover:bg-blue-800 transition">
+            ⬇️ PDF डाउनलोड करें
+        </button>
+    </nav>
+
+    <!-- Main Container to be Captured as PDF -->
+    <div id="full-booklet" class="bg-white">
+
+        <!-- Cover Page -->
+        <header class="bg-gradient-to-br from-blue-900 to-blue-700 text-white py-24 px-6 text-center">
+            <div class="container mx-auto max-w-4xl">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6">वार्षिक गतिविधि रिपोर्ट २०२४-२५</h1>
+                <p class="text-2xl md:text-3xl font-light opacity-90 italic">"स्विस काउंटी सीनियर सिटीजन एवं स्पोर्ट्स ग्रुप: पुणे"</p>
+                <div class="mt-10 inline-block bg-white/10 backdrop-blur-md px-8 py-3 rounded-full border border-white/20">
+                    प्रगति, स्वास्थ्य और सामाजिक एकता का उत्सव
+                </div>
+            </div>
+        </header>
+
+        <main class="container mx-auto px-6 py-16 max-w-6xl">
+
+            <!-- 1. प्रस्तावना (Abstract) -->
+            <section id="abstract" class="section-card p-10 flex flex-col md:flex-row gap-12 items-center">
+                <div class="md:w-3/5">
+                    <h2 class="text-4xl font-bold text-blue-900 mb-6 border-b-4 border-orange-400 inline-block">कार्यकारी सारांश</h2>
+                    <p class="mb-6 leading-relaxed text-gray-700">
+                        यह बुकलेट स्विस काउंटी सीनियर सिटीजन ग्रुप की जीवंत भावना का प्रतीक है। पिछले दो वर्षों (२०२३-२०२५) में हमने न केवल खेलों में अपनी सक्रियता बढ़ाई है, बल्कि समाज सेवा और पारिवारिक एकता के नए आयाम स्थापित किए हैं।
+                    </p>
+                    <p class="leading-relaxed text-gray-700">
+                        हमारा उद्देश्य स्पष्ट है: वरिष्ठ नागरिकों के लिए एक ऐसा वातावरण बनाना जहाँ वे सक्रिय, स्वस्थ और जुड़ा हुआ महसूस कर सकें। यह रिपोर्ट हमारी संगठनात्मक वृद्धि और वित्तीय सुदृढ़ता का प्रमाण है।
+                    </p>
+                </div>
+                <div class="md:w-2/5 image-placeholder">
+                    <p class="font-bold">ग्रुप फोटो यहाँ लगाएं</p>
+                </div>
+            </section>
+
+            <!-- 2. रिपोर्ट की सूची (Interactive Index) -->
+            <section class="mb-20 bg-gray-50 p-10 rounded-3xl no-print">
+                <h2 class="text-3xl font-bold text-center mb-10">रिपोर्ट के मुख्य भाग</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <a href="#sports" class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition text-center border-b-4 border-green-500">
+                        <span class="text-4xl block mb-2">🏃</span>
+                        <h3 class="font-bold">खेल गतिविधियाँ</h3>
+                    </a>
+                    <a href="#growth" class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition text-center border-b-4 border-blue-500">
+                        <span class="text-4xl block mb-2">📈</span>
+                        <h3 class="font-bold">सदस्यता वृद्धि</h3>
+                    </a>
+                    <a href="#social" class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition text-center border-b-4 border-orange-500">
+                        <span class="text-4xl block mb-2">🤝</span>
+                        <h3 class="font-bold">सामाजिक कार्य</h3>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 3. खेल और स्वास्थ्य (Sports) -->
+            <section id="sports" class="section-card p-10 border-l-8 border-green-500">
+                <h2 class="text-4xl font-bold text-green-900 mb-8">🏆 खेल और फिटनेस: ऊर्जा का स्रोत</h2>
+                <div class="grid md:grid-cols-2 gap-12 items-start">
+                    <div class="space-y-6">
+                        <div class="bg-green-50 p-6 rounded-2xl border border-green-100">
+                            <h3 class="font-bold text-xl mb-3 text-green-800">SCPL में निरंतर भागीदारी</h3>
+                            <p>पिछले ३ वर्षों से हमने <strong>Swiss County Premier League</strong> में ३-३ टीमों के साथ भाग लिया है (२०२३, २०२४ और २०२५)।</p>
+                        </div>
+                        <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100">
+                            <h3 class="font-bold text-xl mb-3 text-blue-800">नियमित अभ्यास एवं मैत्री मैच</h3>
+                            <p>सोमवार से शुक्रवार नियमित अभ्यास और गणतंत्र दिवस/स्वतंत्रता दिवस पर मैत्री मैचों का आयोजन किया गया।</p>
+                        </div>
+                    </div>
+                    <div class="chart-container bg-white p-6 rounded-2xl shadow-inner border">
+                        <h4 class="text-center font-bold mb-4 text-gray-500">वार्षिक टीम भागीदारी</h4>
+                        <canvas id="sportsChart"></canvas>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mt-10">
+                    <div class="image-placeholder h-40">मैत्री मैच चित्र</div>
+                    <div class="image-placeholder h-40">अभ्यास सत्र चित्र</div>
+                </div>
+            </section>
+
+            <!-- 4. संगठनात्मक वृद्धि (Growth) -->
+            <section id="growth" class="section-card p-10 bg-blue-50">
+                <h2 class="text-4xl font-bold text-blue-900 mb-10 text-center">📈 हमारा बढ़ता हुआ परिवार</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <div class="bg-white p-8 rounded-3xl shadow-sm text-center">
+                        <p class="text-gray-400 font-bold uppercase text-sm mb-2">२०२४ सदस्य</p>
+                        <p class="text-5xl font-bold text-blue-600">४८</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-md text-center border-2 border-blue-300 scale-110 z-10">
+                        <p class="text-gray-400 font-bold uppercase text-sm mb-2">२०२५ कुल सदस्य</p>
+                        <p class="text-6xl font-bold text-blue-800">७९</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-sm text-center">
+                        <p class="text-gray-400 font-bold uppercase text-sm mb-2">मासिक बैठकें</p>
+                        <p class="text-5xl font-bold text-blue-600">१२</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-inner max-w-2xl mx-auto">
+                    <h4 class="text-center font-bold mb-4 text-gray-400">सदस्यता वृद्धि का चार्ट</h4>
+                    <div class="chart-container">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. सामाजिक और सांस्कृतिक सुधार (Social/Cultural) -->
+            <section id="social" class="section-card p-10 border-r-8 border-orange-500">
+                <h2 class="text-4xl font-bold text-orange-900 mb-8">🤝 सामाजिक सेवा और उत्सव</h2>
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4 bg-orange-50 p-5 rounded-2xl">
+                            <span class="text-3xl">🌾</span>
+                            <div>
+                                <h4 class="font-bold text-lg">एक मुट्ठी अनाज</h4>
+                                <p class="text-gray-600">समाज सेवा के प्रति हमारी निरंतर और अटूट प्रतिबद्धता।</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 bg-purple-50 p-5 rounded-2xl">
+                            <span class="text-3xl">🏅</span>
+                            <div>
+                                <h4 class="font-bold text-lg">वरिष्ठ सम्मान</h4>
+                                <p class="text-gray-600">७ वरिष्ठ सदस्यों को उनके अमूल्य योगदान के लिए सम्मानित किया गया।</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 bg-red-50 p-5 rounded-2xl">
+                            <span class="text-3xl">🪔</span>
+                            <div>
+                                <h4 class="font-bold text-lg">पारिवारिक उत्सव</h4>
+                                <p class="text-gray-600">होली, दिवाली और महाशिवरात्रि का सामूहिक और उल्लासपूर्ण आयोजन।</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="image-placeholder">
+                        <p class="font-bold">उत्सव की यादें</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. वित्तीय सुदृढ़ीकरण (Finance) -->
+            <section id="finance" class="section-card p-10 bg-gray-900 text-white overflow-hidden">
+                <h2 class="text-4xl font-bold mb-10 border-b-2 border-yellow-500 inline-block pb-2">💰 वित्तीय स्थिति (२०२५)</h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6">
+                        <p class="text-xl opacity-80 leading-relaxed">पारदर्शिता और सुदृढ़ता के साथ, हमने भविष्य की योजनाओं के लिए एक मजबूत आधार तैयार किया है।</p>
+                        <div class="p-6 bg-white/10 rounded-2xl border border-white/20">
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="font-bold">सोशल वेलफेयर फंड</span>
+                                <span class="text-2xl text-yellow-400 font-bold">₹ ८,५८६/-</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">स्पोर्ट्स ग्रुप फंड</span>
+                                <span class="text-2xl text-yellow-400 font-bold">₹ २५,४५९/-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container bg-white/5 p-6 rounded-2xl">
+                        <canvas id="financeChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. २०२६ के लक्ष्य (Future Targets) -->
+            <section id="targets" class="mb-20">
+                <h2 class="text-4xl font-bold text-blue-900 mb-10 text-center">🎯 आगामी लक्ष्य २०२६</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-blue-600">
+                        <span class="text-3xl block mb-2">📚</span>
+                        <h4 class="font-bold mb-2">नई लाइब्रेरी</h4>
+                        <p class="text-sm text-gray-500">५००+ पुस्तकों के साथ नया पठन कक्ष।</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-green-600">
+                        <span class="text-3xl block mb-2">🩺</span>
+                        <h4 class="font-bold mb-2">स्वास्थ्य शिविर</h4>
+                        <p class="text-sm text-gray-500">त्रैमासिक स्वास्थ्य जांच और परामर्श।</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-orange-600">
+                        <span class="text-3xl block mb-2">🏢</span>
+                        <h4 class="font-bold mb-2">स्टेडियम अपग्रेड</h4>
+                        <p class="text-sm text-gray-500">इनडोर गेम्स के लिए आधुनिक व्यवस्था।</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-purple-600">
+                        <span class="text-3xl block mb-2">📱</span>
+                        <h4 class="font-bold mb-2">डिजिटल साक्षरता</h4>
+                        <p class="text-sm text-gray-500">स्मार्टफोन और बैंकिंग कार्यशालाएं।</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. आभार (Gratitude) -->
+            <section id="gratitude" class="text-center py-20 bg-white rounded-3xl shadow-xl border border-gray-100">
+                <span class="text-6xl block mb-6">🙏</span>
+                <h2 class="text-5xl font-bold text-blue-900 mb-6">आभार और कृतज्ञता</h2>
+                <p class="text-2xl text-gray-600 italic max-w-3xl mx-auto px-6">
+                    "ग्रुप की सफलता का श्रेय प्रत्येक सदस्य के उत्साह और स्विस काउंटी सोसायटी के सहयोग को जाता है। आप सभी के बिना यह संभव नहीं था।"
+                </p>
+                <div class="mt-12 flex flex-wrap justify-center gap-6 opacity-60 font-bold">
+                    <span>एकता</span> • <span>सहयोग</span> • <span>उत्साह</span> • <span>संस्कृति</span>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="bg-gray-100 py-10 text-center text-gray-500">
+            <p>© २०२५ स्विस काउंटी सीनियर सिटीजन ग्रुप, पुणे</p>
+        </footer>
+
+    </div>
+
+    <!-- Safari PDF Handler Script -->
+    <script>
+        function downloadDetailedPDF() {
+            const overlay = document.getElementById('loading-overlay');
+            overlay.style.display = 'flex';
+
+            const element = document.getElementById('full-booklet');
+            
+            // Configuration for high quality and proper formatting in Safari
+            const opt = {
+                margin:       [10, 10, 10, 10],
+                filename:     'Swiss_County_Detailed_Report_2025.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, letterRendering: true, scrollY: 0 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+
+            // Process with html2pdf
+            html2pdf().set(opt).from(element).save().then(() => {
+                overlay.style.display = 'none';
+            }).catch(err => {
+                console.error(err);
+                overlay.style.display = 'none';
+                alert('PDF बनाने में त्रुटि हुई। कृपया पुनः प्रयास करें।');
+            });
+        }
+
+        // --- CHARTS INITIALIZATION ---
+        window.onload = function() {
+            // Sports Chart
+            const sportsCtx = document.getElementById('sportsChart').getContext('2d');
+            new Chart(sportsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['२०२३ (SCPL-11)', '२०२४ (SCPL-12)', '२०२५ (SCPL-13)'],
+                    datasets: [{
+                        label: 'टीमों की संख्या',
+                        data: [3, 3, 3],
+                        backgroundColor: '#48bb78',
+                        borderRadius: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, max: 5 } }
+                }
+            });
+
+            // Growth Chart
+            const growthCtx = document.getElementById('growthChart').getContext('2d');
+            new Chart(growthCtx, {
+                type: 'line',
+                data: {
+                    labels: ['२०२३', '२०२४', '२०२५'],
+                    datasets: [{
+                        data: [38, 48, 79],
+                        borderColor: '#3182ce',
+                        backgroundColor: 'rgba(49, 130, 206, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 8,
+                        pointBackgroundColor: '#2c5282'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Finance Chart
+            const financeCtx = document.getElementById('financeChart').getContext('2d');
+            new Chart(financeCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['सोशल वेलफेयर फंड', 'स्पोर्ट्स ग्रुप फंड'],
+                    datasets: [{
+                        data: [8586, 25459],
+                        backgroundColor: ['#ecc94b', '#4299e1'],
+                        borderWidth: 0,
+                        hoverOffset: 15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: 'white', padding: 20, font: { size: 14 } }
+                        }
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+</html>
